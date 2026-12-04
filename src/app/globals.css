@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-page: #F7F9FC;
+  --surface: #FFFFFF;
+  --navy: #101D3A;
+  --primary: #2563EB;
+  --electric: #3B82F6;
+  --ink: #172033;
+  --muted: #64748B;
+  --border: #E2E8F0;
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--ink);
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Water-drop ripple touch effect */
+.ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.odl-ripple-circle {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.24) 0%, rgba(59, 130, 246, 0.08) 60%, transparent 100%);
+  transform: scale(0);
+  animation: odl-water-ripple 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes odl-water-ripple {
+  to {
+    transform: scale(3.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .odl-ripple-circle {
+    animation: none !important;
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Accessible focus rings & 44px tap targets */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Rich text content styling */
+.prose-odl h1,
+.prose-odl h2,
+.prose-odl h3 {
+  color: #101D3A;
+  font-weight: 700;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.prose-odl h1 { font-size: 1.5rem; }
+.prose-odl h2 { font-size: 1.25rem; }
+.prose-odl h3 { font-size: 1.1rem; }
+.prose-odl p { margin-bottom: 0.75rem; line-height: 1.7; }
+.prose-odl ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+.prose-odl ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+.prose-odl a { color: #2563EB; text-decoration: underline; }
+.prose-odl blockquote {
+  border-left: 3px solid #2563EB;
+  background: #EFF6FF;
+  padding: 0.6rem 1rem;
+  border-radius: 0 12px 12px 0;
+  margin: 0.75rem 0;
+}

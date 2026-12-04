@@ -1,0 +1,25 @@
+export function getEnv() {
+  return {
+    MONGODB_URI: process.env.MONGODB_URI || "",
+    MONGODB_DB: process.env.MONGODB_DB || "odl_mock",
+    SESSION_COOKIE_NAME: process.env.SESSION_COOKIE_NAME || "odl_mock_session",
+    SESSION_TTL_DAYS: Math.max(1, Number(process.env.SESSION_TTL_DAYS || 30)),
+    APP_URL: (process.env.APP_URL || "http://localhost:3000").replace(/\/+$/, ""),
+    GMAIL_USER: process.env.GMAIL_USER || "",
+    GMAIL_APP_PASSWORD: process.env.GMAIL_APP_PASSWORD || "",
+    OWNER_ALERT_EMAIL: process.env.OWNER_ALERT_EMAIL || process.env.GMAIL_USER || "",
+    EMAIL_FROM: process.env.EMAIL_FROM || process.env.GMAIL_USER || "",
+    EMAIL_PROVIDER_API_KEY: process.env.EMAIL_PROVIDER_API_KEY || "",
+    STORAGE_ENDPOINT: process.env.STORAGE_ENDPOINT || "",
+    STORAGE_REGION: process.env.STORAGE_REGION || "auto",
+    STORAGE_BUCKET: process.env.STORAGE_BUCKET || "",
+    STORAGE_ACCESS_KEY_ID: process.env.STORAGE_ACCESS_KEY_ID || "",
+    STORAGE_SECRET_ACCESS_KEY: process.env.STORAGE_SECRET_ACCESS_KEY || "",
+    RATE_LIMIT_WINDOW_SECONDS: Math.max(10, Number(process.env.RATE_LIMIT_WINDOW_SECONDS || 60)),
+    LOG_LEVEL: process.env.LOG_LEVEL || "info",
+    BETA_GATEWAY_URL: (process.env.BETA_GATEWAY_URL || "").replace(/\/+$/, ""),
+    BETA_GATEWAY_API_KEY: process.env.BETA_GATEWAY_API_KEY || "",
+    PREMIUM_PLAN_PRICE_INR: Math.max(1, Number(process.env.PREMIUM_PLAN_PRICE_INR || 199)),
+    PREMIUM_PLAN_DAYS: Math.max(1, Number(process.env.PREMIUM_PLAN_DAYS || 365)),
+  };
+}
