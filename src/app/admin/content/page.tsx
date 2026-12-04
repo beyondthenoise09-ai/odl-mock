@@ -37,7 +37,9 @@ export default function AdminContentPage() {
   const [titleOd, setTitleOd] = useState("");
   const [descriptionEn, setDescriptionEn] = useState("");
   const [language, setLanguage] = useState<"en" | "od" | "both">("both");
-  const [accessPolicy, setAccessPolicy] = useState<"public_view_download" | "premium_view_only" | "premium_view_download">("public_view_download");
+  const [accessPolicy, setAccessPolicy] = useState<
+    "public_view_download" | "premium_view_only" | "premium_view_download"
+  >("public_view_download");
   const [status, setStatus] = useState<"draft" | "published">("published");
   const [bodyHtml, setBodyHtml] = useState("");
   const [pdfMeta, setPdfMeta] = useState<{
@@ -53,21 +55,39 @@ export default function AdminContentPage() {
   const [msg, setMsg] = useState("");
 
   const load = async () => {
+    const safeFetch = async (url: string) => {
+      try {
+        const r = await fetch(url, { cache: "no-store" });
+        const text = await r.text();
+        return JSON.parse(text);
+      } catch {
+        return { ok: false, error: { message: `${url} failed` } };
+      }
+    };
+
     const [cRes, aRes, rRes] = await Promise.all([
-      fetch("/api/admin/categories", { cache: "no-store" }).then((r) => r.json()),
-      fetch("/api/admin/academics", { cache: "no-store" }).then((r) => r.json()),
-      fetch("/api/admin/resources", { cache: "no-store" }).then((r) => r.json()),
+      safeFetch("/api/admin/categories"),
+      safeFetch("/api/admin/academics"),
+      safeFetch("/api/admin/resources"),
     ]);
-    if (cRes.ok) {
-      setCategories(cRes.data.categories || []);
-      if (!categoryId && cRes.data.categories?.[0]) setCategoryId(cRes.data.categories[0].id);
+
+    if (cRes?.ok) {
+      const list = cRes.data?.categories || [];
+      setCategories(list);
+      if (!categoryId && list[0]) setCategoryId(list[0].id);
+    } else {
+      setError(cRes?.error?.message || "Failed to load categories");
     }
-    if (aRes.ok) {
-      setClasses(aRes.data.classes || []);
-      setSubjects(aRes.data.subjects || []);
-      setChapters(aRes.data.chapters || []);
+
+    if (aRes?.ok) {
+      setClasses(aRes.data?.classes || []);
+      setSubjects(aRes.data?.subjects || []);
+      setChapters(aRes.data?.chapters || []);
     }
-    if (rRes.ok) setResources(rRes.data.resources || []);
+
+    if (rRes?.ok) {
+      setResources(rRes.data?.resources || []);
+    }
   };
 
   useEffect(() => {
